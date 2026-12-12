@@ -1,0 +1,29 @@
+{
+  "description": "Article-grouped partition isolating already-inspected exploratory smoke_20 test articles from the fresh confirmatory holdout.",
+  "source_dataset": "data/raw/dev-v2.0.json",
+  "seed": 42,
+  "val_fraction": 0.5,
+  "exploratory_dev_test_articles": [
+    "Amazon_rainforest",
+    "Computational_complexity_theory",
+    "Economic_inequality",
+    "Harvard_University",
+    "Pharmacy",
+    "Victoria_(Australia)"
+  ],
+  "reserved_confirmatory_articles": [
+    "1973_oil_crisis",
+    "Black_Death",
+    "Civil_disobedience",
+    "Immune_system",
+    "Intergovernmental_Panel_on_Climate_Change",
+    "Islamism",
+    "Oxygen",
+    "Private_school",
+    "Sky_(United_Kingdom)",
+    "Warsaw",
+    "Yuan_dynasty"
+  ],
+  "reserved_confirmatory_example_count": 3661,
+  "policy": "Exploratory smoke runs must use --split-mode exploratory so reserved_confirmatory_articles remain untouched until final approved confirmatory evaluation."
+}

@@ -1,0 +1,14 @@
+# CPU stack for AdaptiveRAG. Install inside the project virtual environment.
+# Torch's default Windows wheel is CPU-only when CUDA is not present.
+numpy>=1.26
+pandas>=2.2
+pyyaml>=6.0
+scikit-learn>=1.4
+matplotlib>=3.8
+pypdf>=4.2
+torch>=2.2
+transformers>=4.44
+sentence-transformers>=3.0
+faiss-cpu>=1.8
+streamlit>=1.36
+pytest>=8.0

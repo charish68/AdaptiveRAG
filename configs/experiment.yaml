@@ -1,0 +1,17 @@
+# Comparison study. Merged on top of configs/default.yaml.
+# sample_size 200 is the first real run. submission_size in default.yaml
+# is the larger run and is not implied to have been executed.
+evaluation:
+  sample_size: 200
+  corpus_mode: gold_plus_distractors
+
+experiments:
+  - id: direct_llm
+    retrieval: false
+    adaptive: false
+  - id: conventional_rag
+    retrieval: true
+    adaptive: false
+  - id: adaptiverag
+    retrieval: true
+    adaptive: true
