@@ -70,7 +70,7 @@ subject to `coverage >= 0.45`, breaking ties by higher `answerable_coverage`, hi
 
 ## 4. Audited Confirmatory Results (`confirmatory_200`)
 
-All metrics below were independently verified against per-question `records.jsonl` across all 13 arms (`0` discrepancies, `0` runtime errors, `14/14` LLM loads confirmed `dtype=float32`, peak RSS `3442.9 MB`).
+All metrics below were independently verified against per-question `records.jsonl` across all 13 arms (`0` discrepancies, `0` runtime errors, `14/14` LLM loads confirmed `dtype=float32`, peak RSS `3442.9 MB`). Tracked machine-readable tables are archived in [comparison_table.csv](tables/comparison_table.csv) ([JSON](tables/comparison_table.json)) and [ablation_table.csv](tables/ablation_table.csv) ([JSON](tables/ablation_table.json)).
 
 ### 4.1 Main Comparison (`article_index`, `n=100` per split)
 
@@ -107,11 +107,16 @@ The `gold_plus_distractors` sensitivity check reproduces the same qualitative pa
 
 *\*`ablation_no_relevance_gate` mean (`62.60s`) includes one ~93.7-minute host sleep pause (`5,623.21s` on `5a58dd513e1742001a15ce61`); median latency was `4.97s`.*
 
+### 4.4 Publication Figures
+- ![Coverage vs. Unsupported Risk](figures/coverage_vs_unsupported_risk.png)
+- ![Ablation Comparison](figures/ablation_comparison.png)
+- ![Retrieval Recall & Precision@k](figures/retrieval_recall_precision_at_k.png)
+
 ---
 
 ## 5. Controller Weaknesses & Error Analysis
 
-Inspection of confirmatory `adaptiverag` (`n=100`, [error_analysis.md](file:///d:/Projects/AdaptiveRAG/experiments/results/confirmatory_200/error_analysis.md)) identifies two primary controller limitations:
+Inspection of confirmatory `adaptiverag` (`n=100` error analysis) identifies two primary controller limitations:
 1. **High False Abstention Rate (`29/50 = 58%` of answerable questions):** `25/29` (`86.2%`) abstained after two rounds (`['RETRIEVE_MORE', 'ABSTAIN']`) and `4/29` on round 0 (`['ABSTAIN']`). Frozen `support_answer_threshold=0.80` combined with `relevance_answer_threshold=0.55` frequently rejected valid or slightly paraphrased `Qwen2.5-0.5B-Instruct` answers (e.g., `57338007d058e614000b5bdb`, Warsaw 1901 population `711,988`, which `ConventionalRAG` answered accurately).
 2. **High Unsupported Rate Among Answered Items (`32/40 = 80%`):** Of the `40` emitted answers, `19` (`47.5%`) were `is_impossible=True` questions where the generator synthesized plausible prose reusing passage entities/nouns—scoring high on lexical overlap (`>= 0.80`) despite the passage lacking the asked predicate—and `13` (`32.5%`) were `is_impossible=False` answers that failed `ExternalNLIJudge` entailment. Lexical overlap alone cannot distinguish valid factual grounding from fluent topic-consistent hallucination.
 3. **Threshold Mismatch in `ablation_nli_gate` (`coverage=0.01`):** Replacing `0.35` of heuristic support weight with raw `nli_entailment` while retaining `support_answer_threshold=0.80` (calibrated on heuristic scores) made the gate nearly unreachable. Additionally, `ablation_nli_gate` shares `cross-encoder/nli-deberta-v3-xsmall` with `ExternalNLIJudge` (judge-controller circularity).

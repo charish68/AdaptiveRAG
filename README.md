@@ -127,10 +127,14 @@ Evaluated on an internal article-grouped partition of SQuAD 2.0 `dev-v2.0.json` 
 
 ### Key Takeaways & Limitations
 - **Selective abstention, not universal dominance:** `AdaptiveRAG` reduced overall unsupported outputs (`0.32` vs `0.83`) and improved unanswerable abstention (`0.62` vs `0.04`), but abstained on `58%` of answerable questions (`answerable_f1` dropped from `0.2113` to `0.1207`) and still had `80%` unsupported outputs among answered queries (`19` unanswerables + `13` answerables).
-- **Full analysis & plots:** See [research/report.md](research/report.md) and generated figures under `experiments/results/confirmatory_200/plots/`:
-  - [Coverage vs. Unsupported Risk](experiments/results/confirmatory_200/plots/coverage_vs_unsupported_risk.png)
-  - [Ablation Comparison](experiments/results/confirmatory_200/plots/ablation_comparison.png)
-  - [Retrieval Recall & Precision@k](experiments/results/confirmatory_200/plots/retrieval_recall_precision_at_k.png)
+- **Full analysis, tables & plots:** See [research/report.md](research/report.md), tracked summary tables ([comparison_table.csv](research/tables/comparison_table.csv), [ablation_table.csv](research/tables/ablation_table.csv)), and figures under `research/figures/`:
+  - [Coverage vs. Unsupported Risk](research/figures/coverage_vs_unsupported_risk.png)
+  - [Ablation Comparison](research/figures/ablation_comparison.png)
+  - [Retrieval Recall & Precision@k](research/figures/retrieval_recall_precision_at_k.png)
+
+![Coverage vs. Unsupported Risk](research/figures/coverage_vs_unsupported_risk.png)
+
+![Ablation Comparison](research/figures/ablation_comparison.png)
 
 ---
 
@@ -141,8 +145,8 @@ src/adaptiverag/     Modular package (common, ingestion, embeddings, retrieval, 
 configs/             default.yaml and experiment.yaml
 scripts/             check_env.py, prepare_models.py, smoke_phase4.py, smoke_phase6.py, run_experiments.py
 tests/               63 pytest unit & integration tests
-research/report.md   Full audited research report
-experiments/         reserved_confirmatory_holdout.json and results/ (smoke_20, smoke_20_verified, confirmatory_200)
+research/            report.md, figures/ (tracked PNG plots), tables/ (tracked CSV/JSON summaries)
+experiments/         reserved_confirmatory_holdout.json and gitignored results/
 data/ & models/      Gitignored dataset cache, FAISS artifacts, and local HF weights
 ```
 
